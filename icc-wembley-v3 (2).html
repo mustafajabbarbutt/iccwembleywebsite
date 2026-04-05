@@ -66,23 +66,23 @@ nav{
 /* ── SOLAR INFO STRIP (above prayer banner) ── */
 .solar-strip{
   position:fixed;top:56px;left:0;right:0;z-index:199;
-  background:var(--navy);
-  border-bottom:1px solid rgba(201,151,58,0.2);
+  background:rgba(10,14,38,0.98);
+  border-bottom:1px solid rgba(201,151,58,0.35);
   padding:0.22rem 1rem;
   display:flex;align-items:center;justify-content:center;
   gap:1.25rem;flex-wrap:nowrap;overflow:hidden;
   height:28px;
 }
 .solar-item{
-  display:flex;align-items:center;gap:0.35rem;
+  display:flex;align-items:center;gap:0.4rem;
   font-size:0.62rem;white-space:nowrap;
 }
 .solar-item .sol-label{
-  color:rgba(201,151,58,0.8);text-transform:uppercase;
-  letter-spacing:0.07em;font-weight:700;font-size:0.58rem;
+  color:var(--gold-light);text-transform:uppercase;
+  letter-spacing:0.08em;font-weight:700;font-size:0.58rem;
 }
-.solar-item .sol-time{font-weight:600;color:var(--cream);font-size:0.65rem;}
-.solar-sep{color:rgba(201,151,58,0.25);font-size:0.7rem;}
+.solar-item .sol-time{font-weight:700;color:#ffffff;font-size:0.65rem;}
+.solar-sep{color:rgba(201,151,58,0.45);font-size:0.7rem;}
 
 /* ── PRAYER BANNER ── */
 .prayer-banner{
@@ -672,7 +672,7 @@ section{padding:4.5rem 1.5rem;}
 
 /* ── WHATSAPP FLOATING BUTTON ── */
 .wa-fab{
-  position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;
+  position:relative;z-index:1;
   width:56px;height:56px;border-radius:50%;
   background:#25D366;
   display:flex;align-items:center;justify-content:center;
@@ -707,48 +707,49 @@ section{padding:4.5rem 1.5rem;}
 }
 .modal-overlay.show{opacity:1;pointer-events:all;}
 
-/* ── WHATSAPP PROMPT MODAL ── */
-.wa-modal{
-  background:var(--white);border-radius:16px;
-  max-width:360px;width:100%;
-  overflow:hidden;
-  transform:translateY(20px);
-  transition:transform 0.3s;
-  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+/* ── WHATSAPP BUBBLE ── */
+.wa-fab-wrap{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;
+  display:flex;flex-direction:column;align-items:flex-end;gap:0.65rem;
 }
-.modal-overlay.show .wa-modal{transform:translateY(0);}
-.wa-modal-header{
-  background:#25D366;
-  padding:1.25rem 1.5rem;
-  display:flex;align-items:center;gap:0.75rem;
+.wa-chat-bubble{
+  background:#fff;border-radius:12px 12px 0 12px;
+  padding:0.85rem 1rem;
+  box-shadow:0 4px 20px rgba(0,0,0,0.18);
+  max-width:200px;width:200px;
+  font-size:0.82rem;color:#1a1f3a;line-height:1.5;
+  position:relative;
+  opacity:0;transform:translateY(8px) scale(0.95);
+  transition:opacity 0.3s,transform 0.3s;
+  pointer-events:none;
 }
-.wa-modal-header svg{width:28px;height:28px;fill:#fff;flex-shrink:0;}
-.wa-modal-header-text{color:#fff;}
-.wa-modal-header-text h3{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:1px;}
-.wa-modal-header-text p{font-size:0.72rem;opacity:0.85;}
-.wa-modal-body{padding:1.25rem 1.5rem;}
-.wa-modal-body p{font-size:0.88rem;color:var(--text-muted);line-height:1.6;margin-bottom:1rem;}
-.wa-modal-body .wa-mosque-name{font-weight:700;color:var(--text);}
-.wa-modal-btns{display:flex;gap:0.65rem;}
-.wa-btn-yes{
-  flex:1;background:#25D366;color:#fff;border:none;
-  padding:0.7rem 1rem;border-radius:8px;
-  font-family:'Nunito Sans',sans-serif;font-size:0.85rem;font-weight:700;
-  cursor:pointer;transition:background 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;
-  text-decoration:none;
+.wa-chat-bubble.visible{opacity:1;transform:translateY(0) scale(1);pointer-events:all;}
+.wa-chat-bubble p{margin:0 0 0.4rem;}
+.wa-chat-bubble p:last-of-type{margin-bottom:0.65rem;}
+.wa-bubble-close{
+  position:absolute;top:0.4rem;right:0.4rem;
+  background:none;border:none;font-size:0.75rem;
+  color:#999;cursor:pointer;line-height:1;padding:2px 4px;
 }
-.wa-btn-yes:hover{background:#1db954;}
-.wa-btn-yes svg{width:16px;height:16px;fill:#fff;}
-.wa-btn-no{
-  flex:1;background:var(--cream-dark);color:var(--text-muted);border:1px solid var(--border);
-  padding:0.7rem 1rem;border-radius:8px;
-  font-family:'Nunito Sans',sans-serif;font-size:0.85rem;font-weight:600;
-  cursor:pointer;transition:background 0.2s;
+.wa-bubble-close:hover{color:#333;}
+.wa-bubble-btn{
+  display:block;background:#25D366;color:#fff;
+  text-decoration:none;text-align:center;
+  padding:0.45rem 0.75rem;border-radius:6px;
+  font-size:0.78rem;font-weight:700;
+  transition:background 0.2s;
 }
-.wa-btn-no:hover{background:var(--cream);}
-.wa-dismiss{
-  font-size:0.68rem;color:var(--text-muted);text-align:center;
-  margin-top:0.75rem;cursor:pointer;text-decoration:underline;
+.wa-bubble-btn:hover{background:#1ebe5d;}
+.wa-notif-dot{
+  position:absolute;top:0;right:0;
+  width:14px;height:14px;
+  background:#ef4444;border-radius:50%;
+  border:2px solid #fff;
+  animation:notif-pulse 2s infinite;
+}
+@keyframes notif-pulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(239,68,68,0.5);}
+  50%{transform:scale(1.15);box-shadow:0 0 0 5px rgba(239,68,68,0);}
 }
 
 /* ── FRIDAY JUMMAH POPUP ── */
@@ -983,44 +984,47 @@ footer a{color:var(--gold-light);text-decoration:none;}
 
 /* ── DESKTOP SCALING ── */
 @media(min-width:900px){
-  /* Nav */
-  nav{height:64px;padding:0 2.5rem;}
-  .nav-logo img{height:44px;width:44px;}
-  .nav-logo-text{font-size:1.05rem;}
-  .nav-logo-text span{font-size:0.7rem;}
-  .nav-links a{font-size:0.85rem;padding:0.45rem 0.9rem;}
+  /* Nav — bigger logo and mosque name */
+  nav{height:76px;padding:0 2.5rem;}
+  .nav-logo img{height:56px;width:56px;border-width:2px;}
+  .nav-logo{gap:14px;}
+  .nav-logo-text{font-size:1.3rem;line-height:1.25;}
+  .nav-logo-text span{font-size:0.82rem;letter-spacing:0.07em;}
+  .nav-links a{font-size:0.92rem;padding:0.5rem 1rem;}
 
   /* Solar strip */
-  .solar-strip{height:32px;padding:0.3rem 2rem;font-size:0.72rem;}
-  .solar-item .sol-label{font-size:0.65rem;}
-  .solar-item .sol-time{font-size:0.75rem;}
+  .solar-strip{top:76px;height:40px;padding:0.4rem 2rem;gap:2.5rem;background:rgba(10,14,38,0.98);}
+  .solar-item{gap:0.6rem;}
+  .solar-item .sol-label{font-size:0.75rem;letter-spacing:0.12em;color:var(--gold-light);}
+  .solar-item .sol-time{font-size:0.95rem;color:#ffffff;font-weight:700;}
+  .solar-sep{font-size:1rem;color:rgba(201,151,58,0.5);}
 
   /* Prayer banner */
-  .prayer-banner{top:calc(64px + 32px);}
-  .prayer-label{min-width:90px;padding:0 1.1rem;font-size:0.68rem;}
-  .prayer-label .live-dot{width:8px;height:8px;}
-  .pname{font-size:0.65rem;}
-  .padhan{font-size:0.92rem;}
-  .pjlabel{font-size:0.58rem;}
-  .pjamaat{font-size:0.82rem;}
-  .prayer-date-block{min-width:110px;font-size:0.72rem;padding:0 1.1rem;}
+  .prayer-banner{top:calc(76px + 36px);}
+  .prayer-label{min-width:100px;padding:0 1.2rem;font-size:0.75rem;}
+  .prayer-label .live-dot{width:9px;height:9px;}
+  .pname{font-size:0.75rem;letter-spacing:0.09em;}
+  .padhan{font-size:1.1rem;}
+  .pjlabel{font-size:0.65rem;}
+  .pjamaat{font-size:0.98rem;}
+  .prayer-slot{padding:0.55rem 0.5rem;}
+  .prayer-date-block{min-width:120px;font-size:0.82rem;padding:0 1.2rem;}
+  .countdown-bar{height:26px;font-size:0.72rem;}
+  .countdown-bar .cd-time{font-size:0.8rem;}
 
   /* Jummah strip */
   .jummah-strip{
-    min-height:32px;font-size:0.76rem;
+    min-height:36px;font-size:0.88rem;gap:0.75rem;
   }
+  .jummah-strip .ji-label{font-size:0.76rem;}
+  .jummah-strip .ji-times{font-size:0.88rem;}
 
   /* Date strip */
-  .date-strip{
-    padding:0.45rem 2rem;
-  }
-  .date-strip-item .ds-label{font-size:0.65rem;}
-  .date-strip-item .ds-val{font-size:0.85rem;}
+  .date-strip{padding:0.5rem 2rem;}
+  .date-strip-item .ds-label{font-size:0.72rem;}
+  .date-strip-item .ds-val{font-size:1rem;}
 
-  /* Hero & content margins */
-  .hero{margin-top:calc(64px + 32px + 66px + 32px + 34px) !important;}
-  #donation-page{margin-top:calc(64px + 32px + 66px + 32px + 34px) !important;}
-  #timetable-page{margin-top:calc(64px + 32px + 66px + 32px + 34px) !important;}
+  /* Hero & content margins handled by JS positionStrips() */
 
   /* Hero content */
   .hero-logo{width:150px;height:150px;}
@@ -1912,31 +1916,40 @@ function getBannerData(){
   const todayPrayers    = getPrayersForRow(todayRow);
   const tomorrowPrayers = getPrayersForRow(tomorrowRow);
 
+  // Classify each prayer:
+  // 'upcoming' = adhan hasn't started yet
+  // 'now'      = adhan has passed but jamaat hasn't started yet → show NOW
+  // 'active'   = jamaat has started but not yet finished (we treat same as passed for display)
+  // 'passed'   = jamaat has passed → show tomorrow's times, candidate for NEXT on next prayer
   const states = todayPrayers.map(p => {
     const adhanMins  = parseTime(p.adhan);
     const jamaatMins = parseTime(p.jamaat.split('/')[0].trim());
     if(adhanMins === null || nowMins < adhanMins) return 'upcoming';
-    if(jamaatMins !== null && nowMins < jamaatMins) return 'now';
-    return 'passed';
+    // Adhan has started
+    if(jamaatMins !== null && nowMins < jamaatMins) return 'now'; // between adhan and jamaat
+    return 'passed'; // jamaat has started or passed
   });
 
-  const nowIdx = states.indexOf('now');
-  let nextIdx = -1;
-  if(nowIdx !== -1){
-    for(let i=nowIdx+1;i<states.length;i++){
-      if(states[i]==='upcoming'){ nextIdx=i; break; }
-    }
-  } else {
-    for(let i=0;i<states.length;i++){
-      if(states[i]==='upcoming'){ nextIdx=i; break; }
-    }
-  }
-  if(nextIdx === -1) nextIdx = 0;
+  // Find the single prayer that is currently 'now' (between adhan & jamaat)
+  const nowIdx = states.indexOf('now'); // -1 if none
 
-  return todayPrayers.map((p,i) => {
-    const isPassed = states[i]==='passed';
-    const isNow    = i===nowIdx;
-    const isNext   = i===nextIdx && !isNow;
+  // Find the NEXT upcoming prayer — strictly the first 'upcoming' prayer after all 'passed' ones
+  // NEXT only shows when there is NO 'now' prayer active
+  let nextIdx = -1;
+  if(nowIdx === -1){
+    // No prayer is currently 'now' — find the first upcoming one
+    for(let i = 0; i < states.length; i++){
+      if(states[i] === 'upcoming'){ nextIdx = i; break; }
+    }
+    // If all prayers have passed today, NEXT = tomorrow's Fajr (show on slot 0)
+    if(nextIdx === -1) nextIdx = 0;
+  }
+  // If nowIdx !== -1, nextIdx stays -1 — no NEXT badge shown while NOW is active
+
+  return todayPrayers.map((p, i) => {
+    const isPassed = states[i] === 'passed';
+    const isNow    = nowIdx !== -1 && i === nowIdx;
+    const isNext   = nowIdx === -1 && i === nextIdx; // NEXT only when no NOW
     const display  = isPassed ? tomorrowPrayers[i] : p;
     return { name:p.name, adhan:display.adhan, jamaat:display.jamaat, isNow, isNext, isTomorrow:isPassed };
   });
@@ -2154,19 +2167,27 @@ document.querySelectorAll('.cause-item').forEach(item=>{
 });
 
 // ── WHATSAPP & MODALS ──
-function closeWaModal(){
-  const el = document.getElementById('wa-modal-overlay');
-  if(el) el.classList.remove('show');
-  sessionStorage.setItem('wa_prompted','1');
+function dismissWaBubble(){
+  const bubble = document.getElementById('wa-chat-bubble');
+  const dot = document.getElementById('wa-notif-dot');
+  if(bubble){ bubble.classList.remove('visible'); }
+  if(dot){ dot.style.display='none'; }
+  sessionStorage.setItem('wa_bubble_dismissed','1');
 }
 function initWaPrompt(){
-  if(sessionStorage.getItem('wa_prompted')) return;
+  if(sessionStorage.getItem('wa_bubble_dismissed')) return;
+  // Show notification dot immediately
+  const dot = document.getElementById('wa-notif-dot');
+  if(dot) dot.style.display='block';
+  // Show bubble after 4 seconds
   setTimeout(()=>{
     const jummah = document.getElementById('jummah-modal-overlay');
-    if(jummah && jummah.classList.contains('show')) return;
-    const wa = document.getElementById('wa-modal-overlay');
-    if(wa) wa.classList.add('show');
-  },3000);
+    const donate = document.getElementById('donate-modal-overlay');
+    if((jummah && jummah.classList.contains('show')) ||
+       (donate && donate.classList.contains('show'))) return;
+    const bubble = document.getElementById('wa-chat-bubble');
+    if(bubble) bubble.classList.add('visible');
+  }, 4000);
 }
 function closeJummahModal(){
   const el = document.getElementById('jummah-modal-overlay');
@@ -2193,10 +2214,8 @@ function initFridayPopup(){
 }
 function attachModalListeners(){
   const j = document.getElementById('jummah-modal-overlay');
-  const w = document.getElementById('wa-modal-overlay');
   const d = document.getElementById('donate-modal-overlay');
   if(j) j.addEventListener('click', function(e){ if(e.target===this) closeJummahModal(); });
-  if(w) w.addEventListener('click', function(e){ if(e.target===this) closeWaModal(); });
   if(d) d.addEventListener('click', function(e){ if(e.target===this) closeDonateModal(); });
 }
 if(document.readyState==='loading'){
@@ -2230,65 +2249,26 @@ function initDonatePopup(){
   setTimeout(()=>{
     // Don't overlap with other popups
     const jummahShowing = document.getElementById('jummah-modal-overlay')?.classList.contains('show');
-    const waShowing = document.getElementById('wa-modal-overlay')?.classList.contains('show');
+    const waShowing = false; // bubble approach, no modal
     if(jummahShowing || waShowing) return;
     const el = document.getElementById('donate-modal-overlay');
     if(el) el.classList.add('show');
   }, 2000);
 }
-</script><!-- WHATSAPP FLOATING BUTTON -->
-<a class="wa-fab" id="wa-fab" href="https://wa.me/442089033760?text=Assalamu%20Alaykum%2C%20I%20would%20like%20to%20speak%20to%20someone%20at%20ICC%20Wembley." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  <span class="wa-fab-label">Chat with us</span>
-</a>
-
-<!-- WHATSAPP PROMPT MODAL -->
-<div class="modal-overlay" id="wa-modal-overlay">
-  <div class="wa-modal">
-    <div class="wa-modal-header">
-      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      <div class="wa-modal-header-text">
-        <h3>Chat with ICC Wembley</h3>
-        <p>We're here to help · Typically replies quickly</p>
-      </div>
-    </div>
-    <div class="wa-modal-body">
-      <p>Assalamu Alaykum! 👋<br>Would you like to speak to someone at <span class="wa-mosque-name">Islamic Cultural Centre Wembley</span> via WhatsApp?</p>
-      <div class="wa-modal-btns">
-        <a class="wa-btn-yes" id="wa-yes" href="https://wa.me/442089033760?text=Assalamu%20Alaykum%2C%20I%20would%20like%20to%20speak%20to%20someone%20at%20ICC%20Wembley." target="_blank" rel="noopener" onclick="closeWaModal()">
-          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Yes, open WhatsApp
-        </a>
-        <button class="wa-btn-no" onclick="closeWaModal()">No thanks</button>
-      </div>
-      <p class="wa-dismiss" onclick="closeWaModal()">Don't show this again</p>
-    </div>
+</script><!-- WHATSAPP FLOATING BUTTON WITH BUBBLE -->
+<div class="wa-fab-wrap" id="wa-fab-wrap">
+  <div class="wa-chat-bubble" id="wa-chat-bubble">
+    <button class="wa-bubble-close" onclick="dismissWaBubble()" aria-label="Close">✕</button>
+    <p>Assalamu Alaykum! 👋</p>
+    <p>Would you like to chat with us?</p>
+    <a class="wa-bubble-btn" href="https://wa.me/442089033760?text=Assalamu%20Alaykum%2C%20I%20would%20like%20to%20speak%20to%20someone%20at%20ICC%20Wembley." target="_blank" rel="noopener" onclick="dismissWaBubble()">
+      Open WhatsApp
+    </a>
   </div>
-</div>
-
-<!-- FRIDAY JUMMAH POPUP -->
-<div class="modal-overlay" id="jummah-modal-overlay">
-  <div class="jummah-modal">
-    <div class="jummah-modal-top">
-      <span class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا</span>
-      <h2>🕌 Jumu'ah Today</h2>
-      <p>Friday Prayer — Islamic Cultural Centre Wembley</p>
-    </div>
-    <div class="jummah-modal-times">
-      <div class="jummah-time-row">
-        <div class="jummah-time-card">
-          <p class="jtc-label">1st Jamaat</p>
-          <p class="jtc-time">1:30 PM</p>
-        </div>
-        <div class="jummah-time-card">
-          <p class="jtc-label">2nd Jamaat</p>
-          <p class="jtc-time">2:00 PM</p>
-        </div>
-      </div>
-      <p class="jummah-modal-note">🏠 72–74 Harrow Road, Wembley HA9 6PL<br>Please arrive early and park considerately.</p>
-      <button class="jummah-close-btn" onclick="closeJummahModal()">JazakAllahu Khayran — Got it</button>
-    </div>
-  </div>
+  <a class="wa-fab" id="wa-fab" href="https://wa.me/442089033760?text=Assalamu%20Alaykum%2C%20I%20would%20like%20to%20speak%20to%20someone%20at%20ICC%20Wembley." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-notif-dot" id="wa-notif-dot"></span>
+  </a>
 </div>
 
 
